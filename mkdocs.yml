@@ -22,6 +22,8 @@ nav:
     - Lisnoti – a proportional font that works for coding too : 2024-01/lisnoti-a-proportional-font-that-works-for-coding-too/
   - About me: about-me.md
   - Reprint policy: reprint-policy.md
+  # Zensical lists the blog's topics under this entry, so it must stay in nav
+  - Blog: index.md
   #- Topics : tags.md
 
 watch:
@@ -30,6 +32,9 @@ watch:
 theme:
 
   name: material
+
+  # Zensical: keep the Material for MkDocs look (its default is `modern`)
+  variant: classic
 
   logo: assets/TimGord-white-disc.svg
   favicon: assets/favicon.svg
@@ -104,7 +109,17 @@ markdown_extensions:
   - abbr
   - attr_list
   - def_list
-  - smarty
+  # Emit the characters themselves, not HTML entities such as &rsquo;.
+  # Zensical escapes entities in a title a second time in og:title.
+  - smarty:
+      substitutions:
+        left-single-quote: "‘"
+        right-single-quote: "’"
+        left-double-quote: "“"
+        right-double-quote: "”"
+        ndash: "–"
+        mdash: "—"
+        ellipsis: "…"
   - md_in_html
   - pymdownx.tasklist:
       custom_checkbox: true  
@@ -161,8 +176,7 @@ plugins:
       archive: false ### Turn this off in 2025? ###
       blog_dir: .
       blog_toc: true
-      categories_name: Topics      
-      post_date_format: yyyy-MM-dd
+      categories_name: Topics
       post_url_date_format: yyyy-MM
       post_date_format: yyyy-MM-dd # Heading within posts
       archive_date_format: yyyy # How archive is grouped 

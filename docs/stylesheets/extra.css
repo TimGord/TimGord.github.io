@@ -24,6 +24,13 @@
   background: #FFE500;
 }
 
+/* Zensical keeps a slot for a repository link at the right of the header even
+   when there is no repo_url. Hide it so that search sits at the right edge.
+   Remove this rule if repo_url is ever set in mkdocs.yml. */
+.md-header__source {
+  display: none;
+}
+
 /* Fix scroll bars appearing on math blocks */
 .md-typeset div.arithmatex {
   overflow: initial;

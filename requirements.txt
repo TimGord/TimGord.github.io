@@ -1,0 +1,3 @@
+# The site generator, pinned to the version the site was last checked against.
+# Workflows install from this file, so this is the only place to change it.
+zensical==0.1.6

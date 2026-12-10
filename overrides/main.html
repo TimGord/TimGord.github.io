@@ -3,6 +3,16 @@
 {#- Every page sets Latin text in Lisnoti Regular, so fetch that subset alongside
     the stylesheets instead of after them. The file name must follow the release
     in docs/fonts/Lisnoti-woff2/. -#}
+{#- Zensical does not set page.is_homepage, so its own title logic gives the
+    home page "Blog - <site name>". Give it the bare site name instead. -#}
+{% block htmltitle %}
+  {% if page and page.url == "" %}
+    <title>{{ config.site_name }}</title>
+  {% else %}
+    {{ super() }}
+  {% endif %}
+{% endblock %}
+
 {% block extrahead %}
   {{ super() }}
   <link rel="preload" href="{{ 'fonts/Lisnoti-woff2/Lisnoti-Regular-latin.woff2' | url }}" as="font" type="font/woff2" crossorigin>
