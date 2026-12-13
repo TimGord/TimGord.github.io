@@ -64,7 +64,7 @@ If a fact relates to something that would have happened except that the individu
 
 [^NoCheating]: From a technical point of view, this principle also means mortality models can't cheat simply by looking at the data.
 
-An <span id="Def-exp-data">**experience dataset**</span> $\text{Exp}$ comprises pairs of facts and E2Rs, i.e. $\{(i,\varepsilon)\}$ for which no E2Rs for the same individual overlap in time[^Deduplication].
+An <span id="Def-exp-data">**experience dataset**</span> $\mathrm{Exp}$ comprises pairs of facts and E2Rs, i.e. $\{(i,\varepsilon)\}$ for which no E2Rs for the same individual overlap in time[^Deduplication].
 
 [^Deduplication]: Easy to stipulate in theory, but data de-duplication is an essential and sometimes non-trivial part of real world mortality experience analysis.
 
@@ -78,7 +78,7 @@ A <span id="Def-variable">**variable**</span> is a real-valued function $f(i,t)$
     
     A more useful real-world condition is that $f(i,t)$ is *smooth* in $t$ at the scale of numerical integration. We'll leave *smoothness* undefined for now, other than to state that, as a minimum, it implies [absolute continuity](https://en.wikipedia.org/wiki/Absolute_continuity) in $t$.
 
-A <span id="Def-mortality">**mortality**</span>, $\mu$, is a strictly positive variable[^Terminal] that specifies the probability of an individual dying over an infinitessimal time interval $\text{d}t$ as $\mu(i,t)\,\text{d}t$, i.e. an independent[^Independence] [Bernoulli trial](https://en.wikipedia.org/wiki/Bernoulli_trial).
+A <span id="Def-mortality">**mortality**</span>, $\mu$, is a strictly positive variable[^Terminal] that specifies the probability of an individual dying over an infinitessimal time interval $\mathrm{d}t$ as $\mu(i,t)\,\mathrm{d}t$, i.e. an independent[^Independence] [Bernoulli trial](https://en.wikipedia.org/wiki/Bernoulli_trial).
 
 [^Terminal]: An implementation would also need a mortality to specify a terminal date or age by individual (because mortality tables stop), but we don't need that for this exposition.
 
@@ -104,7 +104,7 @@ The good news is that we can fix things up to allow for overdispersion, which we
 ## The measures that matter
 
 <span id="Def-measure">
-We can picture experience data as comprising infinitesimals $\text{d}(i,\varepsilon)$ that can be added up in a couple of different ways. The mathematical approach to this is to define [measures](https://en.wikipedia.org/wiki/Measure_(mathematics)) on the data. The pay off is that *provided we use a measure* we can add up functions over experience data any way we like and we're guaranteed to end up with the same answer.[^Parallel]
+We can picture experience data as comprising infinitesimals $\mathrm{d}(i,\varepsilon)$ that can be added up in a couple of different ways. The mathematical approach to this is to define [measures](https://en.wikipedia.org/wiki/Measure_(mathematics)) on the data. The pay off is that *provided we use a measure* we can add up functions over experience data any way we like and we're guaranteed to end up with the same answer.[^Parallel]
 </span>
 
 [^Parallel]: The freedom to partition experience data may also present opportunities to run [calculations in parallel](https://en.wikipedia.org/wiki/Embarrassingly_parallel). (I suggest that your mortality experience calculations should be running in parallel at least somewhere along the line.)
@@ -133,13 +133,13 @@ I suggested above that there are two things we want to add up. If you’re a pra
 
 1. **Actual deaths** is the sum of $f$ over deaths at time of death:
 
-    $$\text{A}f=\sum_{(i,\varepsilon)\in \text{Exp}}\delta_\varepsilon f(i,\tau_\varepsilon)$$
+    $$\mathrm{A}f=\sum_{(i,\varepsilon)\in \mathrm{Exp}}\delta_\varepsilon f(i,\tau_\varepsilon)$$
 
     Note that the variable, $f$, is evaluated at time of death.
 
 1. <span id="Def-E-op">**Expected deaths**[^ExposureMeasure] with respect to mortality $\mu$ is the integral of $\mu$ times $f$ over all exposure periods:</span>
 
-    $$\text{E} f=\sum_{(i,\varepsilon)\in \text{Exp}}\int_{\nu_\varepsilon}^{\tau_\varepsilon}\!\mu(i,t)f(i,t)\,\text{d}t$$
+    $$\mathrm{E} f=\sum_{(i,\varepsilon)\in \mathrm{Exp}}\int_{\nu_\varepsilon}^{\tau_\varepsilon}\!\mu(i,t)f(i,t)\,\mathrm{d}t$$
 
 </span>
 
@@ -147,20 +147,20 @@ I suggested above that there are two things we want to add up. If you’re a pra
 
     We could alternatively define an 'exposure measure' as
 
-    $$\text{S} f=\sum_{(i,\varepsilon)\in \text{Exp}}\int_{\nu_\varepsilon}^{\tau_\varepsilon}\!f(i,t)\,\text{d}t$$
+    $$\mathrm{S} f=\sum_{(i,\varepsilon)\in \mathrm{Exp}}\int_{\nu_\varepsilon}^{\tau_\varepsilon}\!f(i,t)\,\mathrm{d}t$$
 
     While this is a simpler definition, it would
     
-    - clutter up our notation because we'd end up writing $\text{S}\mu f$ everywhere instead of $\text{E}f$, and
-    - obscure the symmetry between $\text{A}$ and $\text{E}$.
+    - clutter up our notation because we'd end up writing $\mathrm{S}\mu f$ everywhere instead of $\mathrm{E}f$, and
+    - obscure the symmetry between $\mathrm{A}$ and $\mathrm{E}$.
 
 /// admonition | 'Expected' is not expectation
     type: danger
     attrs: {class: "inline end"}
 
-$\text{E}f$ is a *random variable* (like $\text{A}f$), and so describing it as 'expected' deaths can give rise to confusion. But the practice is so ensconced that using a different term would be even more confusing.
+$\mathrm{E}f$ is a *random variable* (like $\mathrm{A}f$), and so describing it as 'expected' deaths can give rise to confusion. But the practice is so ensconced that using a different term would be even more confusing.
 
-The terminology arises because 'expected deaths' is typically an estimate of expected deaths over short but *finite* time intervals, e.g. years. The definition of $\text{E}$ here is the same except it is *defined on a grid of infinitesimal time intervals*, which discards the complexity of determining survival during finite intervals and makes this the [canonical](https://en.wikipedia.org/wiki/Canonical_form) definition.
+The terminology arises because 'expected deaths' is typically an estimate of expected deaths over short but *finite* time intervals, e.g. years. The definition of $\mathrm{E}$ here is the same except it is *defined on a grid of infinitesimal time intervals*, which discards the complexity of determining survival during finite intervals and makes this the [canonical](https://en.wikipedia.org/wiki/Canonical_form) definition.
 
 For avoidance of doubt, I'll always use $\mathbb{E}$ to refer to true expectation.
 
@@ -168,10 +168,10 @@ For avoidance of doubt, I'll always use $\mathbb{E}$ to refer to true expectatio
 
 On notation and terminology:
 
-- The dataset $\text{Exp}$ and, for $\text{E}$, the mortality $\mu$ are typically implicit from context -- it is rare that we need additional notation to make them explicit. But, for the avoidance of doubt, $\text{E}$ always implies a background mortality $\mu$.
-- There is a multitude of notations for integrating using measures (see e.g. [here](https://math.stackexchange.com/questions/5230/is-there-any-difference-between-the-notations-int-fxd-mux-and-int-fx)), of which $\int \!f(x)\,\text{M}(\text{d}x)$ and $\int \!f\,\text{dM}$ are common. But the simplest is $\text{M}f$, which is what I'll use.
+- The dataset $\mathrm{Exp}$ and, for $\mathrm{E}$, the mortality $\mu$ are typically implicit from context -- it is rare that we need additional notation to make them explicit. But, for the avoidance of doubt, $\mathrm{E}$ always implies a background mortality $\mu$.
+- There is a multitude of notations for integrating using measures (see e.g. [here](https://math.stackexchange.com/questions/5230/is-there-any-difference-between-the-notations-int-fxd-mux-and-int-fx)), of which $\int \!f(x)\,\mathrm{M}(\mathrm{d}x)$ and $\int \!f\,\mathrm{dM}$ are common. But the simplest is $\mathrm{M}f$, which is what I'll use.
 
-Although I've emphasised that $\text{A}$ and $\text{E}$ are measures over experience data, I confess that I don't use this terminology day-to-day[^LinearOp]. In fact, I've hardly heard anyone mention 'measures' in connection with experience analysis, which may explain why their importance seems to be overlooked and why some practitioners end up confused over (a)&#xA0;the meaning of 'expected' (see box out) and (b)&#xA0;whether individuals need to be tracked throughout the experience data.
+Although I've emphasised that $\mathrm{A}$ and $\mathrm{E}$ are measures over experience data, I confess that I don't use this terminology day-to-day[^LinearOp]. In fact, I've hardly heard anyone mention 'measures' in connection with experience analysis, which may explain why their importance seems to be overlooked and why some practitioners end up confused over (a)&#xA0;the meaning of 'expected' (see box out) and (b)&#xA0;whether individuals need to be tracked throughout the experience data.
 
 [^LinearOp]: I think I usually describe $A$ and $E$ as 'linear operators'.
 
@@ -181,7 +181,7 @@ Although I've emphasised that $\text{A}$ and $\text{E}$ are measures over experi
 
 The continuous time definitions of $A$ and $E$ are measures and *the* [canonical](https://en.wikipedia.org/wiki/Canonical_form) definitions of actual and expected deaths.
 
-Other definitions can lead to confusion -- usually over $\text{E}$ vs true expectation -- and spurious complexity.
+Other definitions can lead to confusion -- usually over $\mathrm{E}$ vs true expectation -- and spurious complexity.
 
 [[All mortality insights](/collated-mortality-insights#Insight3)]
 ///
@@ -196,12 +196,12 @@ A simple justification[^VariableAsTimeIndicator] is that real world mortality wo
 
 1. We may[^Relevance] want to weight data by its *relevance* (also known as reliability or importance).
 
-The fundamental reason though is that, as noted above, *pretty much every useful aspect of mortality experience analysis can be expressed directly in terms of $\text{A}f$ and $\text{E}f$*.
+The fundamental reason though is that, as noted above, *pretty much every useful aspect of mortality experience analysis can be expressed directly in terms of $\mathrm{A}f$ and $\mathrm{E}f$*.
 
 /// admonition | Next article: [*A over E*](/2025-08/mortality-a-over-e/)
     type: tip
 
-In [the next article](/2025-08/mortality-a-over-e/) I'll review the properties of $\text{A}f$ and $\text{E}f$ and their role in A/E analysis.
+In [the next article](/2025-08/mortality-a-over-e/) I'll review the properties of $\mathrm{A}f$ and $\mathrm{E}f$ and their role in A/E analysis.
 
 ///
 

@@ -37,8 +37,8 @@ In the real world, mortality experience data typically exhibits *greater varianc
 Specifically, if we define <span id="Def-overdispersion">*overdispersion*[^OverdispersionWithWeight] as</span>
 
 $$\Omega=\frac
-{\text{Var}\big(\text{A}w-\text{E}w\big)}
-{\mathbb{E}\big(\text{E}w^2\big)}
+{\mathrm{Var}\big(\mathrm{A}w-\mathrm{E}w\big)}
+{\mathbb{E}\big(\mathrm{E}w^2\big)}
 \tag{16}
 $$
 
@@ -121,23 +121,23 @@ For reference, I'll restate results from previous articles with overdispersion i
 
 1. The [variance result](/2025-08/mortality-a-over-e/#the-variance-result):
 
-    $$\text{Var}\big(\text{A}w-\text{E}w\big)=\Omega\,\mathbb{E}\big(\text{E}w^2\big) \tag{2b}$$
+    $$\mathrm{Var}\big(\mathrm{A}w-\mathrm{E}w\big)=\Omega\,\mathbb{E}\big(\mathrm{E}w^2\big) \tag{2b}$$
 
 
 1. [Log-likelihood](/2025-08/mortality-log-likelihood/#Def-log-likelihood):
 
-    $$L=\Omega^{-1}\big(\text{A}w\log\mu-\text{E}w\big) \tag{4b}$$
+    $$L=\Omega^{-1}\big(\mathrm{A}w\log\mu-\mathrm{E}w\big) \tag{4b}$$
 
 
 1. The (estimated) [variance of the fitted covariate weights $\hat\beta$](/2025-08/mortality-suddenly-aic/#Def-Var-beta):
 
-    $$\text{Var}\big(\hat\beta\big)\mathrel{\hat=} \Omega\,\mathbf{I}^{-1}\mathbf{J}\mathbf{I}^{-1} \tag{14b}$$
+    $$\mathrm{Var}\big(\hat\beta\big)\mathrel{\hat=} \Omega\,\mathbf{I}^{-1}\mathbf{J}\mathbf{I}^{-1} \tag{14b}$$
 
 1. The [penalised log-likelihood](/2025-08/mortality-suddenly-aic/#Def-Var-LP) is unchanged *provided we use the adjusted (quasi-)log-likelihood from above*:
 
-    $$L_\text{P}=L(\hat\beta)- \text{tr}\big(\mathbf{J}\mathbf{I}^{-1}\big)\tag{15b}$$
+    $$L_\mathrm{P}=L(\hat\beta)- \mathrm{tr}\big(\mathbf{J}\mathbf{I}^{-1}\big)\tag{15b}$$
 
-In the above, $\mathbf{I}=\text{E}wXX^\text{T}$ and $\mathbf{J}=\text{E}w^2XX^\text{T}$, and, as [previously noted](/2025-08/mortality-suddenly-aic/#just-weight-a-moment), these assume $w$ is an *ad hoc* reallocation of log-likelihood, as opposed to e.g. [relevance-based](/2025-10/mortality-good-things-come-to-those-who-weight-i/#3-defining-and-incorporating-data-relevance).
+In the above, $\mathbf{I}=\mathrm{E}wXX^\mathrm{T}$ and $\mathbf{J}=\mathrm{E}w^2XX^\mathrm{T}$, and, as [previously noted](/2025-08/mortality-suddenly-aic/#just-weight-a-moment), these assume $w$ is an *ad hoc* reallocation of log-likelihood, as opposed to e.g. [relevance-based](/2025-10/mortality-good-things-come-to-those-who-weight-i/#3-defining-and-incorporating-data-relevance).
 
 /// admonition | Next article: [*Incoherent rating factors*](/2025-10/mortality-incoherent-rating-factors/)
     type: tip

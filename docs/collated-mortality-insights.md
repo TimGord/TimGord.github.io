@@ -42,7 +42,7 @@ In particular, there is no need
 
 The continuous time definitions of $A$ and $E$ are measures and *the* [canonical](https://en.wikipedia.org/wiki/Canonical_form) definitions of actual and expected deaths.
 
-Other definitions can lead to confusion -- usually over $\text{E}$ vs true expectation -- and spurious complexity.
+Other definitions can lead to confusion -- usually over $\mathrm{E}$ vs true expectation -- and spurious complexity.
 
 [[Original article](/2025-08/mortality-measures-matter#Insight3)]
 ///
@@ -56,9 +56,9 @@ Other definitions can lead to confusion -- usually over $\text{E}$ vs true expec
     type: insight
     attrs: {id: "Insight4"}
 
-If $\mu$ is the true mortality then the expected value of $\text{A}f-\text{E}f$ is zero, i.e.
+If $\mu$ is the true mortality then the expected value of $\mathrm{A}f-\mathrm{E}f$ is zero, i.e.
 
-$$\mathbb{E}\big(\text{A}f-\text{E}f\big)=0$$
+$$\mathbb{E}\big(\mathrm{A}f-\mathrm{E}f\big)=0$$
 
 - *for any variable $f$* (even if $f$ was used to fit the mortality in question), and
 - *for any subset* of the experience data (provided the choice of subset does not depend on E2R information).
@@ -71,13 +71,13 @@ $$\mathbb{E}\big(\text{A}f-\text{E}f\big)=0$$
     type: insight
     attrs: {id: "Insight5"}
 
-If $\mu$ is the true mortality then, *before allowing for overdispersion*, the variance of $\text{A}f-\text{E}f$ equals the expected value of $\text{E}f^2$, i.e.
+If $\mu$ is the true mortality then, *before allowing for overdispersion*, the variance of $\mathrm{A}f-\mathrm{E}f$ equals the expected value of $\mathrm{E}f^2$, i.e.
 
-$$\text{Var}\big(\text{A}f-\text{E}f\big)=\mathbb{E}\big(\text{E}f^2\big)$$
+$$\mathrm{Var}\big(\mathrm{A}f-\mathrm{E}f\big)=\mathbb{E}\big(\mathrm{E}f^2\big)$$
 
 Allowing for overdispersion $\Omega$, this becomes
 
-$$\text{Var}\big(\text{A}f-\text{E}f\big)=\Omega\,\mathbb{E}\big(\text{E}f^2\big)$$
+$$\mathrm{Var}\big(\mathrm{A}f-\mathrm{E}f\big)=\Omega\,\mathbb{E}\big(\mathrm{E}f^2\big)$$
 
 [[Original article](/2025-08/mortality-a-over-e#Insight5)]
 ///
@@ -86,7 +86,7 @@ $$\text{Var}\big(\text{A}f-\text{E}f\big)=\Omega\,\mathbb{E}\big(\text{E}f^2\big
     type: insight
     attrs: {id: "Insight6"}
 
-$\sqrt{\text{E}w^2} / \text{E}w$, where $w\ge0$ is a useful and recurring measure of effective concentration in relation to mortality uncertainty. It implies that the more concentrated the experience data (in some sense) then the greater the variance of observed mortality.
+$\sqrt{\mathrm{E}w^2} / \mathrm{E}w$, where $w\ge0$ is a useful and recurring measure of effective concentration in relation to mortality uncertainty. It implies that the more concentrated the experience data (in some sense) then the greater the variance of observed mortality.
 
 Using unweighted variance without adjustment to estimate weighted statistics will likely *understate* risk.
 
@@ -98,13 +98,13 @@ Using unweighted variance without adjustment to estimate weighted statistics wil
 ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
 -->
 
-/// admonition | Insight 7. Log-likelihood can be defined directly in terms of the $\text{A}$ and $\text{E}$ operators
+/// admonition | Insight 7. Log-likelihood can be defined directly in terms of the $\mathrm{A}$ and $\mathrm{E}$ operators
     type: insight
     attrs: {id: "Insight7"}
 
-The log-likelihood written in terms of the $\text{A}$ and $\text{E}$ operators is
+The log-likelihood written in terms of the $\mathrm{A}$ and $\mathrm{E}$ operators is
 
-$$L=\text{A}w\log\mu-\text{E}w$$
+$$L=\mathrm{A}w\log\mu-\mathrm{E}w$$
 
 where $w\ge0$ is the weight variable.
 
@@ -124,7 +124,7 @@ where $w\ge0$ is the weight variable.
 
 The proportional hazards model
 
-$$\mu(\beta) = \mu^\text{ref}\exp\Big(\beta^\text{T}X\Big)$$
+$$\mu(\beta) = \mu^\mathrm{ref}\exp\Big(\beta^\mathrm{T}X\Big)$$
 
 is
 
@@ -143,9 +143,9 @@ is
     type: insight
     attrs: {id: "Insight9"}
 
-$$\text{Var}\big(\hat\beta\big)\mathrel{\hat=} \Omega\,\mathbf{I}^{-1}\mathbf{J}\mathbf{I}^{-1}$$
+$$\mathrm{Var}\big(\hat\beta\big)\mathrel{\hat=} \Omega\,\mathbf{I}^{-1}\mathbf{J}\mathbf{I}^{-1}$$
 
-where $\hat\beta$ is the maximum likelihood estimator of the covariate weights, $X$ is the vector of covariates, $w\ge0$ is the log-likelihood weight, $\mathbf{I}=\text{E}wXX^\text{T}$, $\mathbf{J}=\text{E}w^2XX^\text{T}$ and $\Omega$ is overdispersion
+where $\hat\beta$ is the maximum likelihood estimator of the covariate weights, $X$ is the vector of covariates, $w\ge0$ is the log-likelihood weight, $\mathbf{I}=\mathrm{E}wXX^\mathrm{T}$, $\mathbf{J}=\mathrm{E}w^2XX^\mathrm{T}$ and $\Omega$ is overdispersion
 
 [[Original article](/2025-08/mortality-suddenly-aic#Insight9)]
 ///
@@ -154,9 +154,9 @@ where $\hat\beta$ is the maximum likelihood estimator of the covariate weights, 
     type: insight
     attrs: {id: "Insight10"}
 
-$$L_\text{P}= L(\hat\beta)-\text{tr}\big(\mathbf{J}\mathbf{I}^{-1}\big)$$
+$$L_\mathrm{P}= L(\hat\beta)-\mathrm{tr}\big(\mathbf{J}\mathbf{I}^{-1}\big)$$
 
-where $\hat\beta$ is the maximum likelihood estimator of the covariate weights, $X$ is the vector of covariates, $L$ is the log-likelihood (which has *already* been adjusted for overdispersion), $w\ge0$ is the log-likelihood weight, $\mathbf{I}=\text{E}wXX^\text{T}$ and $\mathbf{J}=\text{E}w^2XX^\text{T}$.
+where $\hat\beta$ is the maximum likelihood estimator of the covariate weights, $X$ is the vector of covariates, $L$ is the log-likelihood (which has *already* been adjusted for overdispersion), $w\ge0$ is the log-likelihood weight, $\mathbf{I}=\mathrm{E}wXX^\mathrm{T}$ and $\mathbf{J}=\mathrm{E}w^2XX^\mathrm{T}$.
 
 [[Original article](/2025-08/mortality-suddenly-aic#Insight10)]
 ///
@@ -226,9 +226,9 @@ Be wary of phrases like 'just use pension as a covariate' because it trivialises
 
 Modelling base mortality for UK DB pension plans can be reasonably reduced to modelling a single parameter for each of male pensioners, female retirees and female dependants, i.e.
 
-$$\mu_{it}(\beta)= \mu_{it}^\text{ref} \exp\big(\beta\psi_x\big)$$
+$$\mu_{it}(\beta)= \mu_{it}^\mathrm{ref} \exp\big(\beta\psi_x\big)$$
 
-where $x$ is age as a function of birth date from individual data $i$ and time $t$, $\mu_{it}^\text{ref}$ is a common base mortality and $\psi_x$ is a common (non-negative) pattern of mortality variation by age that tends to zero at high ages.
+where $x$ is age as a function of birth date from individual data $i$ and time $t$, $\mu_{it}^\mathrm{ref}$ is a common base mortality and $\psi_x$ is a common (non-negative) pattern of mortality variation by age that tends to zero at high ages.
 
 [[Original article](/2025-10/mortality-pensioner-mortality-variation#Insight14)]
 
@@ -244,7 +244,7 @@ where $x$ is age as a function of birth date from individual data $i$ and time $
 
 If (a)&#xA0;a mortality model has a single scalar parameter and (b)&#xA0;[relevance](/2025-10/mortality-good-things-come-to-those-who-weight-i/#3-defining-and-incorporating-data-relevance) is provided then maximising log-likelihood weighted by
 
-$$w_{it}=\sum_{j\in\text{Val}} r_{it}^{jt_0} \, I_j^{-1} v'_j$$
+$$w_{it}=\sum_{j\in\mathrm{Val}} r_{it}^{jt_0} \, I_j^{-1} v'_j$$
 
 *automatically* results in the best estimate of the present value of liabilities.
 

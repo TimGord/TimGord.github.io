@@ -115,7 +115,7 @@ For instance, in the simplistic mortality model[^Unrealistic]
 
 [^Unrealistic]: This model is deliberately simplified. For instance, it is unrealistic to assume that mortality variation is the same at all ages.
 
-$$\mu_{it}=\mu_{it}^\text{ref} \exp\big(\beta X_i\big)$$
+$$\mu_{it}=\mu_{it}^\mathrm{ref} \exp\big(\beta X_i\big)$$
 
 there is an implicit assumption that $X_i$ has the same impact on mortality at all times in the past and in the future.
 

@@ -105,11 +105,11 @@ Let's take tractability first.
 
 - The paper is littered[^ProdSigns] with product signs, i.e. $\prod$, arising from the use of probabilities. In contrast, working in term of log-likelihood results in standard integrals and makes linearity self-evident where present[^Napier]. As a case in point, I didn't find the continued use of the [Volterra product integral](https://en.wikipedia.org/wiki/Product_integral#Type_I:_Volterra_integral), i.e.
 
-    $$\prod_a^b\Big(1-f(t)\,\text{d}t\Big)$$
+    $$\prod_a^b\Big(1-f(t)\,\mathrm{d}t\Big)$$
 
     enlightening. Given that they are technically equivalent, I'd suggest it's simpler to explain survival probabilities once, then take logs and work in terms of standard integrals, i.e.
 
-    $$-\int_a^b \! f(t) \,\text{d}t$$
+    $$-\int_a^b \! f(t) \,\mathrm{d}t$$
 
     [^ProdSigns]: A quick search suggests there are over 60 product signs, i.e. $\prod$, in the paper.
 

@@ -44,7 +44,7 @@ where $L$ is the log-likelihood and the parameter $\beta$ is passed through to t
 
 We saw in the previous article that the [log-likelihood](/2025-08/mortality-log-likelihood/#Def-log-likelihood) is
 
-$$L=\text{A}w\log\mu-\text{E}w\tag{4}$$
+$$L=\mathrm{A}w\log\mu-\mathrm{E}w\tag{4}$$
 
 where $w\ge0$ is an optional weighting [variable](/2025-08/mortality-measures-matter/#Def-variable).
 
@@ -52,9 +52,9 @@ We can try solving equation $(5)$ by setting the derivative of $L$ to zero, resu
 
 $$\frac{\partial L}{\partial\beta}(\hat\beta) = 0\tag{6}$$
 
-Recalling that there is an implicit $\mu(\beta)$ in the [$\text{E}$ operator](/2025-08/mortality-measures-matter/#Def-E-op), we can re-express the derivative as
+Recalling that there is an implicit $\mu(\beta)$ in the [$\mathrm{E}$ operator](/2025-08/mortality-measures-matter/#Def-E-op), we can re-express the derivative as
 
-$$\frac{\partial L}{\partial\beta}=\text{A}wX-\text{E}wX\tag{7}$$
+$$\frac{\partial L}{\partial\beta}=\mathrm{A}wX-\mathrm{E}wX\tag{7}$$
 
 where
 
@@ -66,14 +66,14 @@ The form of equation $(7)$ begs the question: *what if the vector $X$ were an ob
 
 Equation $(8)$ would then be a simple first order differential equation in $\mu$, for which we can write down the solution as
 
-$$\mu(\beta) = \mu^\text{ref}\exp\Big(\beta^\text{T}X\Big)\tag{9}$$
+$$\mu(\beta) = \mu^\mathrm{ref}\exp\Big(\beta^\mathrm{T}X\Big)\tag{9}$$
 
 where
 
-- $\mu^\text{ref}$ is a mortality that does not depend on $\beta$, and
-- $\beta^\text{T}X$ means the ['dot' product](https://en.wikipedia.org/wiki/Dot_product) of vectors $\beta$ and $X$, i.e. $\sum_j \beta_j X_j$,
+- $\mu^\mathrm{ref}$ is a mortality that does not depend on $\beta$, and
+- $\beta^\mathrm{T}X$ means the ['dot' product](https://en.wikipedia.org/wiki/Dot_product) of vectors $\beta$ and $X$, i.e. $\sum_j \beta_j X_j$,
 
-and don't forget that $\mu$, $\mu^\text{ref}$ and the components of the covariate vector $X$ are all [variables](/2025-08/mortality-measures-matter/#Def-variable) and therefore also have implicit [fact](/2025-08/mortality-measures-matter/#Def-fact) ($i$) and time ($t$) arguments.
+and don't forget that $\mu$, $\mu^\mathrm{ref}$ and the components of the covariate vector $X$ are all [variables](/2025-08/mortality-measures-matter/#Def-variable) and therefore also have implicit [fact](/2025-08/mortality-measures-matter/#Def-fact) ($i$) and time ($t$) arguments.
 
 Equation $(9)$ is the well-known *proportional hazards model*[^PartialLikelihood], with the elements of $X$ being the covariates and the elements of $\beta$ the fitted covariate weights.
 
@@ -81,7 +81,7 @@ Equation $(9)$ is the well-known *proportional hazards model*[^PartialLikelihood
 
 Some observations:
 
-- Let's first note that we were led to equation $(9)$ simply by writing the log-likelihood in terms of the [$\text{A}$ and $\text{E}$ operators](/2025-08/mortality-measures-matter/#Def-AE-ops) and the symmetry of equation $(7)$.
+- Let's first note that we were led to equation $(9)$ simply by writing the log-likelihood in terms of the [$\mathrm{A}$ and $\mathrm{E}$ operators](/2025-08/mortality-measures-matter/#Def-AE-ops) and the symmetry of equation $(7)$.
 
 - The name 'proportional hazards' is not ideal because hazard[^Decrements] rates combine using *addition*, i.e. $\mu=\sum_i\mu^{(i)}$, *not* multiplication, i.e. $\mu=\prod_i e^{\beta_iX_i}$. So the covariates do *not* relate to individual hazard rates; instead they are component effects used to build a model. The ultimate justification is the effectiveness -- power and tractability -- of the proportional hazards approach.
 
@@ -96,14 +96,14 @@ Some observations:
 We still need to solve equation $(6)$, which, in general, we have to do numerically. The good news is that, *provided we use a proportional hazards model*, we can write down the first and second derivative of the log-likelihood in closed form. That in turn means we can use [Newton–Raphson](https://en.wikipedia.org/wiki/Newton%27s_method_in_optimization), which, in my experience is robust[^NewtonRaphsonRobustness] and beats most other numerical methods hands down[^NewtonRaphsonOptimal]. The vector first derivative (from equation $(7)$ above) and the matrix <span id="Def-L-dash-dash">second derivative</span> are
 
 $$\begin{aligned}
-L'&=\text{A}wX-\text{E}wX
+L'&=\mathrm{A}wX-\mathrm{E}wX
 \\[1em]
-L''&=-\text{E}wXX^\text{T}
+L''&=-\mathrm{E}wXX^\mathrm{T}
 \end{aligned}$$
 
 where I have used $'$ to indicate $\partial/\partial\beta$.
 
-At risk of repetition, note (a)&#xA0;the concision and (b)&#xA0;that everything can be expressed in terms of $\text{A}$ and $\text{E}$, which means we're re-using  existing machinery for these calculations.
+At risk of repetition, note (a)&#xA0;the concision and (b)&#xA0;that everything can be expressed in terms of $\mathrm{A}$ and $\mathrm{E}$, which means we're re-using  existing machinery for these calculations.
 
 [^NewtonRaphsonRobustness]: Some initial damping may be required.
 
@@ -111,13 +111,13 @@ At risk of repetition, note (a)&#xA0;the concision and (b)&#xA0;that everything 
 
 ## Information budget
 
-Many expositions of the proportional hazards model do not include $\mu^\text{ref}$, i.e. a given 'background' hazard rate, but for mortality analysis this is often optimal. For instance:
+Many expositions of the proportional hazards model do not include $\mu^\mathrm{ref}$, i.e. a given 'background' hazard rate, but for mortality analysis this is often optimal. For instance:
 
-- If you're analysing DB pension plan mortality experience over the last ten years, you probably don't want to be trying to calibrate a mortality *trends* model[^MortalityTrendsModel] at the same time, which you can avoid by putting your pre-existing mortality trends assumption into $\mu^\text{ref}$.
+- If you're analysing DB pension plan mortality experience over the last ten years, you probably don't want to be trying to calibrate a mortality *trends* model[^MortalityTrendsModel] at the same time, which you can avoid by putting your pre-existing mortality trends assumption into $\mu^\mathrm{ref}$.
 
 - I'd suggest going further and modelling *variation* from a reasonable default mortality (including trends) so that you inherit *a priori* sensible behaviour[^HighAgeMortality] from that default.
 
-- At the most extreme, if you have a postcode mortality model to hand, then use that as $\mu^\text{ref}$[^Credibility].
+- At the most extreme, if you have a postcode mortality model to hand, then use that as $\mu^\mathrm{ref}$[^Credibility].
 
 [^MortalityTrendsModel]: Mortality trends are hard to discern over a period as short as ten years, and breaking them down into age, period and cohort components is even harder. The CMI uses 41 years for its [Mortality Projections Model](https://www.actuaries.org.uk/learn-and-develop/continuous-mortality-investigation/cmi-investigations/mortality-projections) and it still struggles. Trends also typically include some element of judgement or consensus view, to which you likely want to adhere in your general mortality modelling.
 
@@ -142,7 +142,7 @@ In my experience, the proportional hazards model is all you need in practice. Th
 
 The proportional hazards model
 
-$$\mu(\beta) = \mu^\text{ref}\exp\Big(\beta^\text{T}X\Big)$$
+$$\mu(\beta) = \mu^\mathrm{ref}\exp\Big(\beta^\mathrm{T}X\Big)$$
 
 is
 

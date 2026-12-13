@@ -50,9 +50,9 @@ Just to be clear, while the convergence of mortality rates at the 'younger' ages
 
 What this means is that we can represent most of the information present in the above S4 base tables on a one dimensional scale, i.e.
 
-$$\mu_x(\beta)= \mu_x^\text{ref} \exp\big(\beta\,\psi_x\big)$$
+$$\mu_x(\beta)= \mu_x^\mathrm{ref} \exp\big(\beta\,\psi_x\big)$$
 
-where $x$ is age, $\mu_x^\text{ref}$ is a common base mortality and $\psi_x$ is a common pattern of mortality variation by age that looks something like this:
+where $x$ is age, $\mu_x^\mathrm{ref}$ is a common base mortality and $\psi_x$ is a common pattern of mortality variation by age that looks something like this:
 
 ![CMI SAPS S4 male amounts mortality eigenvariation](S4-eigenvariation-light.png#only-light)
 ![CMI SAPS S4 male amounts mortality eigenvariation](S4-eigenvariation-dark.png#only-dark)
@@ -81,9 +81,9 @@ And because $\psi_x\gt0$, this *variation is monotonic*.
 
 Modelling base mortality for UK DB pension plans can reasonably be reduced to modelling a single parameter for each of male pensioners, female retirees and female dependants, i.e.
 
-$$\mu_{it}(\beta)= \mu_{it}^\text{ref} \exp\big(\beta\psi_x\big)$$
+$$\mu_{it}(\beta)= \mu_{it}^\mathrm{ref} \exp\big(\beta\psi_x\big)$$
 
-where $x$ is age as a function of birth date from individual data $i$ and time $t$, $\mu_{it}^\text{ref}$ is a common base mortality and $\psi_x$ is a common (non-negative) pattern of mortality variation by age that tends to zero at high ages.
+where $x$ is age as a function of birth date from individual data $i$ and time $t$, $\mu_{it}^\mathrm{ref}$ is a common base mortality and $\psi_x$ is a common (non-negative) pattern of mortality variation by age that tends to zero at high ages.
 
 [[All mortality insights](/collated-mortality-insights#Insight14)]
 
@@ -133,7 +133,7 @@ There is a lot more to say in relation to the shape of mortality and the shape o
 /// admonition | Next article: [*Good things come to those who weight (I)*](/2025-10/mortality-good-things-come-to-those-who-weight-i/)
     type: tip
 
-So far, the articles in this series have been mostly uncontentious. While treating [$\text{A}$ and $\text{E}$ measures](/2025-08/mortality-measures-matter/#Def-AE-ops) as foundational is, I think, intuitive, expressive and concise (and something that I have not seen elsewhere), it is ultimately just a nice way of expressing reasonably standard maths.
+So far, the articles in this series have been mostly uncontentious. While treating [$\mathrm{A}$ and $\mathrm{E}$ measures](/2025-08/mortality-measures-matter/#Def-AE-ops) as foundational is, I think, intuitive, expressive and concise (and something that I have not seen elsewhere), it is ultimately just a nice way of expressing reasonably standard maths.
 
 I have taken care to ensure that the option of using a *weight* has been preserved in the formalism because this matters but it is often overlooked. Indeed, it is a feature of this formalism that a weight is required[^AE-ops] (even if it's simply $1$).
 
@@ -141,5 +141,5 @@ The [next article](/2025-10/mortality-good-things-come-to-those-who-weight-i/) w
 
 ///
 
-[^AE-ops]: As the function argument to the [$\text{A}$ and $\text{E}$ measures](/2025-08/mortality-measures-matter/#Def-AE-ops).
+[^AE-ops]: As the function argument to the [$\mathrm{A}$ and $\mathrm{E}$ measures](/2025-08/mortality-measures-matter/#Def-AE-ops).
 

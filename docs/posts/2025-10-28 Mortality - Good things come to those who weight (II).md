@@ -64,11 +64,11 @@ To ease the notational burden, I'll make the following simplifications:
 Some definitions:
 
 - We'll initially assume our mortality model takes $n$ parameters, represented as a vector, e.g. $\beta$. (We'll specialise to the $n=1$ case later.)
-- $\ell_a(\beta)$ is the *log-likelihood* of the E2R for $a\in\text{Exp}$ using our mortality model, where $\text{Exp}$ is the experience data.[^DiscreteSumVsIntegration]
-- $v_b(\beta)$ is the *present value of liabilities* for valuation individual $b\in\text{Val}$ using our mortality model, where $\text{Val}$ is the valuation data.
+- $\ell_a(\beta)$ is the *log-likelihood* of the E2R for $a\in\mathrm{Exp}$ using our mortality model, where $\mathrm{Exp}$ is the experience data.[^DiscreteSumVsIntegration]
+- $v_b(\beta)$ is the *present value of liabilities* for valuation individual $b\in\mathrm{Val}$ using our mortality model, where $\mathrm{Val}$ is the valuation data.
 - $r_a^b\in[0,1]$ is the *[relevance](/2025-10/mortality-good-things-come-to-those-who-weight-i/#3-defining-and-incorporating-data-relevance)* of $a$ to $b$, with $r_a^a=1$ and $r_a^b=r_b^a$.
 - $'$ and $''$ are the vector first derivative and matrix second derivative with respect to $\beta$.
-- $^\text{T}$ is vector or matrix transpose.
+- $^\mathrm{T}$ is vector or matrix transpose.
 
 We'll also impose the simplest non-trivial conditions to make things tractable: 
 
@@ -99,11 +99,11 @@ To give you an idea of where we're headed, here is a roadmap:
 
 ## Best estimate liability
 
-The *relevant* log-likelihood for each individual to be valued $b\in\text{Val}$ is
+The *relevant* log-likelihood for each individual to be valued $b\in\mathrm{Val}$ is
 
-$$L_b(\beta)=\sum_{a\in\text{Exp}}r_b^a\ell_a(\beta)\tag{17}$$
+$$L_b(\beta)=\sum_{a\in\mathrm{Exp}}r_b^a\ell_a(\beta)\tag{17}$$
 
-This defines an estimate of the model parameter for $b\in\text{Val}$ as
+This defines an estimate of the model parameter for $b\in\mathrm{Val}$ as
 
 $$\hat\beta_b = \underset{\beta}{\arg\max}\, L_b(\beta)$$
 
@@ -113,7 +113,7 @@ $$L'_b(\hat\beta_b)=0\tag{18}$$
 
 The best estimate of total liability value is the sum of each individual's liabilities evaluated using the parameter fitted to the data relevant to that individual, i.e.
 
-$$\hat V=\sum_{b\in\text{Val}}v_b(\hat\beta_b)\tag{19}$$
+$$\hat V=\sum_{b\in\mathrm{Val}}v_b(\hat\beta_b)\tag{19}$$
 
 ## Equivalent overall parameter
 
@@ -121,14 +121,14 @@ Equation $(19)$ is fine in theory but it'd be a nightmare to implement because e
 
 What if, instead, we could derive a *single overall parameter vector estimate, $\hat\beta$, that gave the same total value*, i.e.
 
-$$\hat V=\sum_{b\in\text{Val}}v_b(\hat\beta)$$
+$$\hat V=\sum_{b\in\mathrm{Val}}v_b(\hat\beta)$$
 
 The assumed approximate linearity of $v_b$ means that this is equivalent to the condition
 
 $$
 0
-=\sum_{b\in\text{Val}}\left\{v_b(\hat\beta)-v_b(\hat\beta_b)\right\}
-\approx\sum_{b\in\text{Val}} v'_b{}^\text{T}  \left\{\hat\beta-\hat\beta_b\right\}
+=\sum_{b\in\mathrm{Val}}\left\{v_b(\hat\beta)-v_b(\hat\beta_b)\right\}
+\approx\sum_{b\in\mathrm{Val}} v'_b{}^\mathrm{T}  \left\{\hat\beta-\hat\beta_b\right\}
 \tag{20}
 $$
 
@@ -138,13 +138,13 @@ This means that a single overall estimate $\hat\beta$ that complies with equatio
 
 As it stands, equation $(20)$ still requires that we calculate parameters $\hat\beta_b$ separately per individual. Is there a way to sidestep this?
 
-One approach is to try to sum up the log-likelihoods in such a way that the maximum of that sum is automatically at $\hat\beta$. Specifically, we'd like a *scalar* weight, $\tilde w_b$ for $b\in\text{Val}$ such that equation $(19)$ holds if
+One approach is to try to sum up the log-likelihoods in such a way that the maximum of that sum is automatically at $\hat\beta$. Specifically, we'd like a *scalar* weight, $\tilde w_b$ for $b\in\mathrm{Val}$ such that equation $(19)$ holds if
 
-$$\hat\beta=\underset{\beta}{\arg\max} \sum_{b\in\text{Val}} \tilde w_b \, L_b(\hat\beta)$$
+$$\hat\beta=\underset{\beta}{\arg\max} \sum_{b\in\mathrm{Val}} \tilde w_b \, L_b(\hat\beta)$$
 
 or, equivalently,
 
-$$\sum_{b\in\text{Val}} \tilde w_b \, L'_b(\hat\beta)=0\tag{20a}$$
+$$\sum_{b\in\mathrm{Val}} \tilde w_b \, L'_b(\hat\beta)=0\tag{20a}$$
 
 The assumption that $\ell_a$ is approximately quadratic means that so is $L_b$ and hence
 
@@ -154,13 +154,13 @@ $$L'_b(\hat\beta)
 
 where I've used equation $(18)$ and, for convenience, <span id="Def-Ik">defined the *relevant information* (matrix) as<span>
 
-$$I_b = -L''_b = -\sum_{a\in\text{Exp}}r_b^a\ell''_a \tag{23}$$
+$$I_b = -L''_b = -\sum_{a\in\mathrm{Exp}}r_b^a\ell''_a \tag{23}$$
 
 > :pushpin: $I_b$, $L''_b$ and $\ell''_a$ are written without an argument because they are approximately constant (similar to $v'_b$, as noted above).
 
 This enables us to rewrite equation $(21a)$ approximately as
 
-$$\sum_{b\in\text{Val}} \tilde w_b I_b \left\{\hat\beta-\hat\beta_b\right\}=0$$
+$$\sum_{b\in\mathrm{Val}} \tilde w_b I_b \left\{\hat\beta-\hat\beta_b\right\}=0$$
 
 and comparison with equation $(20)$ suggests[^SignVDash][^IIsIinvertible][^CreditAndyHarding]
 
@@ -172,7 +172,7 @@ $$\tilde w_b=I_b^{-1} v'_b\tag{24}$$
 
 The single constraint implied by (the scalar) equation $(20)$ does not *define* a scalar weight if there are $n>1$ degrees of freedom in (the vector) equation $(21a)$. This is manifest in equation $(24)$, which defines $\tilde w_b$ as a vector, not a scalar, and in which case equation $(21a)$ would need to be rewritten as
 
-$$\sum_{b\in\text{Val}} \tilde w_b^\text{T} \, L'_b(\hat\beta)=0\tag{21b}$$
+$$\sum_{b\in\mathrm{Val}} \tilde w_b^\mathrm{T} \, L'_b(\hat\beta)=0\tag{21b}$$
 
 ## Weighted log-likelihood
 
@@ -180,17 +180,17 @@ While this approach is not fruitful in the $n>1$ case, one of our [givens above]
 
 I used $\tilde w_b$ to denote the weighting of *relevant log-likelihood* indexed by *valuation* individual $b$ because I was saving $w_a$ to denote the equivalent weight indexed by *experience* datum, i.e.
 
-$$w_a =\sum_{b\in\text{Val}} r_a^b\tilde w_b$$
+$$w_a =\sum_{b\in\mathrm{Val}} r_a^b\tilde w_b$$
 
 Changing order of summation, we have
 
-$$\sum_{b\in\text{Val}} \tilde w_b L_b(\beta)=\sum_{b\in\text{Val}} \tilde w_b \sum_{a\in\text{Exp}} r_b^a\ell_a(\beta)= \sum_{a\in\text{Exp}} w_a\ell_a(\beta)$$
+$$\sum_{b\in\mathrm{Val}} \tilde w_b L_b(\beta)=\sum_{b\in\mathrm{Val}} \tilde w_b \sum_{a\in\mathrm{Exp}} r_b^a\ell_a(\beta)= \sum_{a\in\mathrm{Exp}} w_a\ell_a(\beta)$$
 
 and hence the general weight to apply to the experience data is[^CreditAndyHarding][^LiabilityUncertainty]
 
 [^LiabilityUncertainty]: [Edit 2026-10-30] There is no longer an Insight&#xA0;16. It was based on a proposed related but differently defined weight for estimating liability uncertainty, which I've retracted, because I think it requires additional assumptions.
 
-$$w_a=\sum_{b\in\text{Val}} r_a^b \, I_b^{-1} v'_b\tag{25}$$
+$$w_a=\sum_{b\in\mathrm{Val}} r_a^b \, I_b^{-1} v'_b\tag{25}$$
 
 /// admonition | Insight 15. Weighted log-likelihood *automatically* estimates liabilities correctly for single scalar parameter models when provided with relevance
     type: insight
@@ -198,7 +198,7 @@ $$w_a=\sum_{b\in\text{Val}} r_a^b \, I_b^{-1} v'_b\tag{25}$$
 
 If (a)&#xA0;a mortality model has a single scalar parameter and (b)&#xA0;[relevance](/2025-10/mortality-good-things-come-to-those-who-weight-i/#3-defining-and-incorporating-data-relevance) is provided then maximising log-likelihood weighted by
 
-$$w_{it}=\sum_{j\in\text{Val}} r_{it}^{jt_0} \, I_j^{-1} v'_j$$
+$$w_{it}=\sum_{j\in\mathrm{Val}} r_{it}^{jt_0} \, I_j^{-1} v'_j$$
 
 *automatically* results in the best estimate of the present value of liabilities.
 
